@@ -4,497 +4,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100809">
-
-<title>VELVÉT ROUGE | Create Account</title>
+<meta name="theme-color" content="#24080e">
+<title>ROSE MAE | Account</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--red:#8e1934;
+--deep:#24080e;
+--gold:#c9a46a;
+--cream:#f8eee8;
 }
 
-:root {
-  --black:#100809;
-  --dark:#1b0b0e;
-  --red:#a50e29;
-  --bright:#dc2542;
-  --gold:#c8a779;
-  --cream:#f5ebe3;
+body{
+font-family:'DM Sans',sans-serif;
+min-height:100vh;
+background:var(--deep);
+color:var(--cream);
+overflow-x:hidden;
 }
 
-body {
-  min-height:100vh;
-  background:var(--black);
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
-  overflow-x:hidden;
+.background{
+position:fixed;
+inset:0;
+background:
+linear-gradient(90deg,rgba(25,4,10,.95),rgba(25,4,10,.65)),
+url('https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=1800&q=85') center/cover;
+animation:zoom 18s ease-in-out infinite alternate;
+z-index:-2;
 }
 
-/* BACKGROUND */
-
-.background {
-  position:fixed;
-  inset:0;
-  background:
-    linear-gradient(90deg,rgba(12,5,7,.98),rgba(12,5,7,.65)),
-    url('https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=1800&q=90') center/cover;
-  z-index:-3;
+.background:after{
+content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(circle at 70% 50%,transparent,rgba(20,0,5,.6));
 }
 
-.glow {
-  position:fixed;
-  width:450px;
-  height:450px;
-  background:#b10d3033;
-  border-radius:50%;
-  filter:blur(120px);
-  z-index:-2;
-  animation:float 8s ease-in-out infinite alternate;
+.glow{
+position:fixed;
+width:350px;
+height:350px;
+border-radius:50%;
+background:rgba(142,25,52,.2);
+filter:blur(100px);
+z-index:-1;
+animation:float 9s ease-in-out infinite alternate;
 }
 
-.glow.one {
-  top:-150px;
-  right:-100px;
+.glow.one{top:5%;left:-120px}
+.glow.two{bottom:-150px;right:-100px;animation-delay:2s}
+
+nav{
+height:85px;
+padding:0 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+animation:fadeDown 1s ease both;
 }
 
-.glow.two {
-  bottom:-180px;
-  left:-100px;
-  animation-delay:2s;
+.logo{
+font-family:'Cormorant Garamond',serif;
+font-size:30px;
+letter-spacing:4px;
+color:var(--gold);
 }
 
-@keyframes float {
-  to {transform:translate(60px,50px) scale(1.2)}
+nav a{
+color:var(--cream);
+text-decoration:none;
+font-size:11px;
+letter-spacing:2px;
+border-bottom:1px solid var(--gold);
+padding-bottom:6px;
 }
 
-/* NAVIGATION */
-
-nav {
-  height:85px;
-  padding:0 8%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #ffffff15;
+main{
+min-height:calc(100vh - 85px);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:35px 20px 70px;
 }
 
-.logo {
-  font-family:'Cormorant Garamond',serif;
-  font-size:27px;
-  letter-spacing:4px;
-  text-decoration:none;
-  color:var(--cream);
+.card{
+width:100%;
+max-width:440px;
+padding:48px 42px;
+background:rgba(35,8,15,.85);
+border:1px solid rgba(201,164,106,.4);
+backdrop-filter:blur(18px);
+box-shadow:0 30px 100px rgba(0,0,0,.4);
+animation:cardIn 1s cubic-bezier(.2,.8,.2,1) both;
+position:relative;
+overflow:hidden;
 }
 
-.logo span {color:var(--bright)}
-
-.back-link {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:2px;
-  text-decoration:none;
-  text-transform:uppercase;
-  transition:.3s;
+.card:before{
+content:"";
+position:absolute;
+top:0;left:0;
+width:100%;height:2px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 
-.back-link:hover {color:white}
-
-/* MAIN */
-
-main {
-  min-height:calc(100vh - 85px);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:55px 20px;
+.eyebrow{
+text-align:center;
+font-size:10px;
+letter-spacing:4px;
+color:var(--gold);
+margin-bottom:13px;
 }
 
-.auth-container {
-  width:100%;
-  max-width:460px;
-  padding:45px;
-  background:rgba(25,12,15,.87);
-  border:1px solid #c8a77950;
-  backdrop-filter:blur(20px);
-  box-shadow:0 25px 90px #0008;
-  position:relative;
-  animation:appear .9s ease both;
+h1{
+font-family:'Cormorant Garamond',serif;
+font-size:48px;
+font-weight:500;
+text-align:center;
+line-height:1;
+margin-bottom:12px;
 }
 
-@keyframes appear {
-  from {
-    opacity:0;
-    transform:translateY(35px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
+.subtitle{
+text-align:center;
+font-size:12px;
+color:#c5aaa9;
+margin-bottom:30px;
 }
 
-.auth-top {
-  text-align:center;
-  margin-bottom:30px;
+.tabs{
+display:flex;
+border-bottom:1px solid rgba(255,255,255,.15);
+margin-bottom:25px;
 }
 
-.small-title {
-  font-size:9px;
-  letter-spacing:5px;
-  color:var(--gold);
-  text-transform:uppercase;
+.tab{
+width:50%;
+background:none;
+border:0;
+color:#a99090;
+padding:13px;
+font-family:inherit;
+font-size:11px;
+letter-spacing:2px;
+cursor:pointer;
+transition:.3s;
 }
 
-.auth-top h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:55px;
-  font-weight:400;
-  line-height:1;
-  margin:18px 0 12px;
+.tab.active{
+color:var(--gold);
+border-bottom:2px solid var(--gold);
 }
 
-.auth-top h1 span {
-  color:var(--bright);
-  font-style:italic;
+.field{
+margin-bottom:17px;
 }
 
-.auth-top p {
-  font-size:11px;
-  color:#b9a8a1;
-  line-height:1.8;
+.field label{
+display:block;
+font-size:10px;
+letter-spacing:2px;
+margin-bottom:9px;
+color:#d8c5bd;
 }
 
-/* TABS */
-
-.tabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  border-bottom:1px solid #ffffff25;
-  margin-bottom:28px;
+.field input{
+width:100%;
+padding:14px 15px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.16);
+color:white;
+font-family:inherit;
+font-size:13px;
+outline:none;
+transition:.3s;
 }
 
-.tab {
-  background:none;
-  border:none;
-  color:#9d8d86;
-  padding:15px;
-  font-size:10px;
-  letter-spacing:2px;
-  cursor:pointer;
-  transition:.3s;
-  border-bottom:2px solid transparent;
+.field input:focus{
+border-color:var(--gold);
+box-shadow:0 0 18px rgba(201,164,106,.12);
 }
 
-.tab.active {
-  color:white;
-  border-color:var(--bright);
+.password-wrap{position:relative}
+.password-wrap input{padding-right:65px}
+
+.toggle{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+border:0;
+background:none;
+color:var(--gold);
+font-size:10px;
+cursor:pointer;
 }
 
-/* FORM */
-
-.form-group {
-  margin-bottom:19px;
+.submit{
+width:100%;
+padding:16px;
+margin-top:8px;
+background:var(--red);
+border:1px solid var(--gold);
+color:white;
+font-family:inherit;
+font-size:11px;
+letter-spacing:3px;
+cursor:pointer;
+transition:.35s;
+position:relative;
+overflow:hidden;
 }
 
-.form-group label {
-  display:block;
-  font-size:9px;
-  letter-spacing:2px;
-  margin-bottom:10px;
-  color:#d9c7bd;
-  text-transform:uppercase;
+.submit:hover{
+background:#a52342;
+box-shadow:0 0 25px rgba(142,25,52,.5);
+transform:translateY(-2px);
 }
 
-.form-group input {
-  width:100%;
-  height:49px;
-  background:#ffffff08;
-  border:1px solid #ffffff28;
-  outline:none;
-  padding:0 15px;
-  color:white;
-  font-family:inherit;
-  font-size:12px;
-  transition:.3s;
+.submit:disabled{opacity:.6;cursor:wait}
+
+.or{
+display:flex;
+align-items:center;
+gap:15px;
+margin:24px 0;
+color:#a99090;
+font-size:10px;
+letter-spacing:2px;
 }
 
-.form-group input:focus {
-  border-color:var(--gold);
-  background:#ffffff10;
+.or:before,.or:after{
+content:"";
+height:1px;
+flex:1;
+background:rgba(255,255,255,.15);
 }
 
-.form-group input::placeholder {
-  color:#81716e;
+.google{
+width:100%;
+padding:14px;
+background:transparent;
+border:1px solid rgba(255,255,255,.25);
+color:white;
+font-family:inherit;
+font-size:11px;
+letter-spacing:1px;
+cursor:pointer;
+transition:.3s;
 }
 
-.password-wrap {
-  position:relative;
+.google:hover{
+border-color:var(--gold);
+color:var(--gold);
 }
 
-.password-wrap input {
-  padding-right:60px;
+.message{
+font-size:12px;
+text-align:center;
+margin-top:18px;
+min-height:18px;
+line-height:1.5;
 }
 
-.show-password {
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  background:none;
-  border:none;
-  color:var(--gold);
-  cursor:pointer;
-  font-size:10px;
+.footer{
+text-align:center;
+font-size:10px;
+letter-spacing:2px;
+color:#a99090;
+margin-top:28px;
 }
 
-/* BUTTONS */
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(50px,-35px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-.submit-btn {
-  width:100%;
-  height:52px;
-  border:none;
-  background:var(--red);
-  color:white;
-  font-size:10px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  cursor:pointer;
-  margin-top:10px;
-  transition:.4s;
+@media(max-width:480px){
+nav{padding:0 6%;height:70px}
+.logo{font-size:23px}
+.card{padding:38px 25px}
+h1{font-size:42px}
 }
-
-.submit-btn:hover {
-  background:var(--bright);
-  letter-spacing:4px;
-  box-shadow:0 8px 30px #d51e3835;
-  transform:translateY(-2px);
-}
-
-.submit-btn:disabled {
-  opacity:.6;
-  cursor:wait;
-  transform:none;
-}
-
-/* DIVIDER */
-
-.divider {
-  display:flex;
-  align-items:center;
-  gap:15px;
-  margin:25px 0;
-  color:#8c7b76;
-  font-size:9px;
-  letter-spacing:2px;
-}
-
-.divider::before,
-.divider::after {
-  content:"";
-  flex:1;
-  height:1px;
-  background:#ffffff25;
-}
-
-/* GOOGLE */
-
-.google-btn {
-  width:100%;
-  height:49px;
-  background:transparent;
-  border:1px solid #ffffff35;
-  color:var(--cream);
-  font-size:10px;
-  letter-spacing:1px;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.google-btn:hover {
-  border-color:var(--gold);
-  background:#ffffff08;
-}
-
-.google-icon {
-  display:inline-block;
-  font-weight:bold;
-  color:#e6c99f;
-  font-size:15px;
-  margin-right:10px;
-}
-
-/* MESSAGE */
-
-.message {
-  display:none;
-  padding:12px;
-  margin-bottom:20px;
-  font-size:11px;
-  line-height:1.6;
-  text-align:center;
-  border:1px solid #ffffff25;
-}
-
-.message.success {
-  display:block;
-  color:#bce3bd;
-  background:#234a2a30;
-}
-
-.message.error {
-  display:block;
-  color:#ff9ba9;
-  background:#7e142830;
-}
-
-/* FOOTER */
-
-.auth-footer {
-  text-align:center;
-  margin-top:25px;
-  color:#94827c;
-  font-size:9px;
-  letter-spacing:1px;
-  line-height:2;
-}
-
-.auth-footer a {
-  color:var(--gold);
-  text-decoration:none;
-}
-
-.copyright {
-  text-align:center;
-  padding:20px;
-  color:#766866;
-  font-size:8px;
-  letter-spacing:2px;
-}
-
-/* HIDDEN */
-
-.hidden {display:none!important}
-
-/* MOBILE */
-
-@media(max-width:500px) {
-  nav {padding:0 6%;height:75px}
-  .logo {font-size:21px}
-  .auth-container {padding:32px 23px}
-  .auth-top h1 {font-size:47px}
-  main {padding:35px 15px}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
-
 <div class="background"></div>
 <div class="glow one"></div>
 <div class="glow two"></div>
 
 <nav>
-  <a href="#" class="logo">VELVÉT <span>ROUGE.</span></a>
-  <a href="YOUR-LANDING-PAGE-URL" class="back-link">← Back to Home</a>
+<div class="logo">ROSE MAE</div>
+<a href="https://sites.google.com/view/rosemaeraz/home">BACK TO HOME</a>
 </nav>
 
 <main>
+<section class="card">
+<p class="eyebrow">THE ART OF BEAUTY</p>
+<h1 id="heading">Create Account</h1>
+<p class="subtitle" id="subtitle">Discover the beauty of your signature.</p>
 
-  <div class="auth-container">
+<div class="tabs">
+<button class="tab active" id="signupTab" type="button">SIGN UP</button>
+<button class="tab" id="loginTab" type="button">LOGIN</button>
+</div>
 
-    <div class="auth-top">
-      <div class="small-title">THE POWER OF RED</div>
+<form id="authForm">
+<div class="field" id="nameField">
+<label for="name">FULL NAME</label>
+<input id="name" type="text" placeholder="Your full name" autocomplete="name">
+</div>
 
-      <h1 id="formTitle">Join the <span>Rouge.</span></h1>
+<div class="field">
+<label for="email">EMAIL ADDRESS</label>
+<input id="email" type="email" placeholder="Your email address" required autocomplete="email">
+</div>
 
-      <p id="formSubtitle">
-        Create your account and become part of our world.
-      </p>
-    </div>
+<div class="field">
+<label for="password">PASSWORD</label>
+<div class="password-wrap">
+<input id="password" type="password" placeholder="Enter your password" required minlength="6" autocomplete="new-password">
+<button class="toggle" type="button" id="togglePassword">SHOW</button>
+</div>
+</div>
 
-    <div class="tabs">
-      <button class="tab active" id="signupTab" type="button">
-        SIGN UP
-      </button>
+<button class="submit" id="submitBtn" type="submit">CREATE ACCOUNT</button>
+</form>
 
-      <button class="tab" id="loginTab" type="button">
-        LOGIN
-      </button>
-    </div>
+<div class="or">OR CONTINUE WITH</div>
 
-    <div id="message" class="message" role="status" aria-live="polite"></div>
+<button class="google" type="button" id="googleBtn">
+Continue with Google
+</button>
 
-    <form id="authForm">
+<p class="message" id="message" role="status" aria-live="polite"></p>
 
-      <div class="form-group hidden" id="nameGroup">
-        <label for="fullname">Full Name</label>
-        <input
-          type="text"
-          id="fullname"
-          placeholder="Enter your full name"
-          autocomplete="name"
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="your@email.com"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="password">Password</label>
-
-        <div class="password-wrap">
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            minlength="6"
-            autocomplete="current-password"
-            required
-          >
-
-          <button type="button" class="show-password" id="togglePassword">
-            SHOW
-          </button>
-        </div>
-      </div>
-
-      <button type="submit" class="submit-btn" id="submitBtn">
-        CREATE ACCOUNT
-      </button>
-
-    </form>
-
-    <div class="divider">OR CONTINUE WITH</div>
-
-    <button type="button" class="google-btn" id="googleBtn">
-      <span class="google-icon">G</span>
-      Continue with Google
-    </button>
-
-    <div class="auth-footer">
-      BY CONTINUING, YOU AGREE TO OUR
-      <a href="#">TERMS & PRIVACY POLICY</a>.
-      <br>
-      © 2026 VELVÉT ROUGE
-    </div>
-
-  </div>
-
+<p class="footer">BEAUTY BEGINS WITH YOU · ROSE MAE</p>
+</section>
 </main>
 
 <script type="module" src="./script.js"></script>
-
 </body>
 </html>
